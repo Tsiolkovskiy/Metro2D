@@ -1,0 +1,55 @@
+{
+  "factions": [
+    {
+      "id": "red",
+      "name": "Red Line",
+      "color": "#B03A48",
+      "relations": {
+        "reich": -70,
+        "hansa": -20,
+        "polis": -10
+      }
+    },
+    {
+      "id": "reich",
+      "name": "Fourth Reich",
+      "color": "#2E2E2E",
+      "relations": {
+        "red": -70,
+        "hansa": -30,
+        "polis": -40
+      }
+    },
+    {
+      "id": "hansa",
+      "name": "Hansa",
+      "color": "#C0A36E",
+      "relations": {
+        "red": -20,
+        "reich": -30,
+        "polis": 20
+      }
+    },
+    {
+      "id": "polis",
+      "name": "Polis",
+      "color": "#3A6EA5",
+      "relations": {
+        "red": -10,
+        "reich": -40,
+        "hansa": 20
+      }
+    },
+    {
+      "id": "independent",
+      "name": "Independent",
+      "color": "#808080",
+      "relations": {
+        "red": 0,
+        "reich": 0,
+        "hansa": 0,
+        "polis": 0
+      }
+    }
+  ]
+}

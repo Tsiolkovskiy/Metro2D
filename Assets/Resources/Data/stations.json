@@ -1,0 +1,115 @@
+{
+  "stations": [
+    {
+      "id": "kiev",
+      "name": "Kievskaya",
+      "factionId": "hansa",
+      "x": 0.42,
+      "y": 0.58,
+      "defense": 40,
+      "produces": {
+        "food": 2
+      }
+    },
+    {
+      "id": "arb",
+      "name": "Arbatskaya",
+      "factionId": "polis",
+      "x": 0.46,
+      "y": 0.60,
+      "defense": 35,
+      "produces": {
+        "meds": 1
+      }
+    },
+    {
+      "id": "sokolniki",
+      "name": "Sokolniki",
+      "factionId": "red",
+      "x": 0.75,
+      "y": 0.45,
+      "defense": 50,
+      "produces": {
+        "ammo": 3
+      }
+    },
+    {
+      "id": "tverskaya",
+      "name": "Tverskaya",
+      "factionId": "reich",
+      "x": 0.35,
+      "y": 0.40,
+      "defense": 60,
+      "produces": {
+        "parts": 2
+      }
+    },
+    {
+      "id": "vdnkh",
+      "name": "VDNKh",
+      "factionId": "independent",
+      "x": 0.80,
+      "y": 0.25,
+      "defense": 25,
+      "produces": {
+        "food": 4
+      }
+    },
+    {
+      "id": "park_kultury",
+      "name": "Park Kultury",
+      "factionId": "hansa",
+      "x": 0.25,
+      "y": 0.70,
+      "defense": 30,
+      "produces": {
+        "meds": 2
+      }
+    },
+    {
+      "id": "biblioteka",
+      "name": "Biblioteka",
+      "factionId": "polis",
+      "x": 0.50,
+      "y": 0.50,
+      "defense": 45,
+      "produces": {
+        "parts": 1,
+        "meds": 1
+      }
+    },
+    {
+      "id": "mayakovskaya",
+      "name": "Mayakovskaya",
+      "factionId": "independent",
+      "x": 0.60,
+      "y": 0.35,
+      "defense": 20,
+      "produces": {
+        "food": 1
+      }
+    },
+    {
+      "id": "pushkinskaya",
+      "name": "Pushkinskaya",
+      "factionId": "reich",
+      "x": 0.40,
+      "y": 0.65,
+      "defense": 55,
+      "produces": {
+        "ammo": 2
+      }
+    },
+    {
+      "id": "novokuznetskaya",
+      "name": "Novokuznetskaya",
+      "factionId": "hansa",
+      "x": 0.55,
+      "y": 0.75,
+      "defense": 35,
+      "produces": {
+        "parts": 3
+      }
+    }
+  ]
+}

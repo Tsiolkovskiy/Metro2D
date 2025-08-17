@@ -1,0 +1,28 @@
+Metro Map Placeholder
+
+This is a placeholder for the metro_map.png sprite.
+
+For the actual implementation, you would need to:
+1. Create or obtain a metro map image (1920x1080 recommended)
+2. Save it as metro_map.png in this directory
+3. Import it into Unity and set the Texture Type to "Sprite (2D and UI)"
+
+The map should show metro lines and station locations that correspond to the station coordinates in stations.json.
+
+Station positions in the JSON use normalized coordinates (0-1), where:
+- (0,0) = bottom-left corner of the map
+- (1,1) = top-right corner of the map
+
+Current stations and their positions:
+- Kievskaya (Hansa): x=0.42, y=0.58
+- Arbatskaya (Polis): x=0.46, y=0.60  
+- Sokolniki (Red Line): x=0.75, y=0.45
+- Tverskaya (Fourth Reich): x=0.35, y=0.40
+- VDNKh (Independent): x=0.80, y=0.25
+- Park Kultury (Hansa): x=0.25, y=0.70
+- Biblioteka (Polis): x=0.50, y=0.50
+- Mayakovskaya (Independent): x=0.60, y=0.35
+- Pushkinskaya (Fourth Reich): x=0.40, y=0.65
+- Novokuznetskaya (Hansa): x=0.55, y=0.75
+
+For testing purposes, you can use a solid color background or a simple grid pattern.
