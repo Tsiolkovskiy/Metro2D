@@ -90,14 +90,22 @@ namespace Metro.UI
             var rectTransform = mapAreaObj.AddComponent<RectTransform>();
             rectTransform.anchorMin = Vector2.zero;
             rectTransform.anchorMax = Vector2.one;
-            rectTransform.offsetMin = new Vector2(0, 100); // Leave space for TopBar and EventFeed
+            rectTransform.offsetMin = new Vector2(0, 100);
             rectTransform.offsetMax = new Vector2(0, -80);
             
-            if (createMapBackground)
+            // Try to load background image first
+            var backgroundTexture = Metro.Core.ImageManager.GetBackground("metro_map");
+            if (backgroundTexture != null)
+            {
+                var rawImage = mapAreaObj.AddComponent<RawImage>();
+                rawImage.texture = backgroundTexture;
+                Debug.Log("🖼️ Applied background image to MapArea");
+            }
+            else if (createMapBackground)
             {
                 var image = mapAreaObj.AddComponent<Image>();
                 image.color = backgroundColor;
-                Debug.Log("✅ Created MapArea with background");
+                Debug.Log("✅ Created MapArea with color background");
             }
             else
             {
@@ -148,7 +156,7 @@ namespace Metro.UI
             textObj.transform.SetParent(parent, false);
             
             var text = textObj.AddComponent<Text>();
-            text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             text.fontSize = 16;
             text.color = Color.white;
             text.text = name.Replace("Text", ": 0");
@@ -194,6 +202,8 @@ namespace Metro.UI
         
         private void CreateStationPanelContent(Transform parent, StationPanel stationPanel)
         {
+            Debug.Log("🔧 Creating StationPanel content and connecting buttons...");
+            
             // Create vertical layout
             var layout = parent.gameObject.AddComponent<VerticalLayoutGroup>();
             layout.spacing = 10;
@@ -205,20 +215,35 @@ namespace Metro.UI
             // Station name
             var nameText = CreatePanelText(parent, "StationName", "Station Name", 18);
             stationPanel.stationNameText = nameText;
+            Debug.Log("✅ Connected station name text");
             
             // Faction name
             var factionText = CreatePanelText(parent, "FactionName", "Faction", 14);
             stationPanel.factionNameText = factionText;
+            Debug.Log("✅ Connected faction name text");
             
             // Defense value
             var defenseText = CreatePanelText(parent, "DefenseValue", "Defense: 0", 14);
             stationPanel.defenseText = defenseText;
+            Debug.Log("✅ Connected defense text");
             
             // Action buttons
             stationPanel.tradeButton = CreatePanelButton(parent, "TradeButton", "Trade");
+            Debug.Log($"✅ Created and connected Trade button: {stationPanel.tradeButton != null}");
+            
             stationPanel.scoutButton = CreatePanelButton(parent, "ScoutButton", "Scout");
+            Debug.Log($"✅ Created and connected Scout button: {stationPanel.scoutButton != null}");
+            
             stationPanel.fortifyButton = CreatePanelButton(parent, "FortifyButton", "Fortify");
+            Debug.Log($"✅ Created and connected Fortify button: {stationPanel.fortifyButton != null}");
+            
             stationPanel.closeButton = CreatePanelButton(parent, "CloseButton", "Close");
+            Debug.Log($"✅ Created and connected Close button: {stationPanel.closeButton != null}");
+            
+            Debug.Log("🎯 StationPanel content creation complete - all buttons connected!");
+            
+            // NOW setup button listeners after all buttons are created
+            stationPanel.SetupButtonListeners();
         }
         
         private Text CreatePanelText(Transform parent, string name, string text, int fontSize)
@@ -227,7 +252,7 @@ namespace Metro.UI
             textObj.transform.SetParent(parent, false);
             
             var textComponent = textObj.AddComponent<Text>();
-            textComponent.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            textComponent.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             textComponent.fontSize = fontSize;
             textComponent.color = Color.white;
             textComponent.text = text;
@@ -244,7 +269,21 @@ namespace Metro.UI
             buttonObj.transform.SetParent(parent, false);
             
             var image = buttonObj.AddComponent<Image>();
-            image.color = new Color(0.3f, 0.3f, 0.4f, 1f);
+            
+            // Try to load button icon, fallback to colored background
+            var iconName = text.ToLower() + "_icon";
+            var buttonSprite = Metro.Core.ImageManager.GetUIIcon(iconName);
+            if (buttonSprite != null)
+            {
+                image.sprite = buttonSprite;
+                Debug.Log($"🖼️ Applied {text} button icon");
+            }
+            else
+            {
+                // Fallback to colored background
+                image.color = new Color(0.3f, 0.3f, 0.4f, 1f);
+                Debug.Log($"🎨 Using color fallback for {text} button");
+            }
             
             var button = buttonObj.AddComponent<Button>();
             
@@ -253,7 +292,7 @@ namespace Metro.UI
             textObj.transform.SetParent(buttonObj.transform, false);
             
             var textComponent = textObj.AddComponent<Text>();
-            textComponent.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            textComponent.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             textComponent.fontSize = 14;
             textComponent.color = Color.white;
             textComponent.text = text;
@@ -303,12 +342,19 @@ namespace Metro.UI
         
         private void SetupMapManager(Canvas canvas)
         {
+            Debug.Log("🔧 Setting up MapManager...");
+            
             // Find or create MapManager
             var mapManager = FindObjectOfType<MapManager>();
             if (mapManager == null)
             {
                 var mapManagerObj = new GameObject("MapManager");
                 mapManager = mapManagerObj.AddComponent<MapManager>();
+                Debug.Log("✅ Created new MapManager");
+            }
+            else
+            {
+                Debug.Log("✅ Found existing MapManager");
             }
             
             // Connect UI references
@@ -316,21 +362,36 @@ namespace Metro.UI
             if (mapArea != null)
             {
                 mapManager.mapArea = mapArea.GetComponent<RectTransform>();
+                Debug.Log("✅ Connected MapArea to MapManager");
+            }
+            else
+            {
+                Debug.LogError("❌ MapArea not found!");
             }
             
             var stationPanel = canvas.transform.Find("StationPanel");
             if (stationPanel != null)
             {
                 mapManager.stationPanel = stationPanel.GetComponent<StationPanel>();
+                Debug.Log("✅ Connected StationPanel to MapManager");
+            }
+            else
+            {
+                Debug.LogError("❌ StationPanel not found!");
             }
             
             var topBar = canvas.transform.Find("TopBar");
             if (topBar != null)
             {
                 mapManager.topBar = topBar.GetComponent<TopBar>();
+                Debug.Log("✅ Connected TopBar to MapManager");
+            }
+            else
+            {
+                Debug.LogError("❌ TopBar not found!");
             }
             
-            Debug.Log("✅ Setup MapManager with UI references");
+            Debug.Log("✅ MapManager setup complete with UI references");
         }
     }
 }

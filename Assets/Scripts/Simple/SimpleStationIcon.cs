@@ -54,12 +54,16 @@ namespace Metro.Simple
                 Debug.Log($"Station icon using shader: {shader.name}");
             }
             
+            // Make stations larger and more visible
+            transform.localScale = Vector3.one * 0.8f;
+            originalScale = transform.localScale;
+            
             // Add collider for mouse interaction
             var collider = GetComponent<Collider>();
             if (collider == null)
             {
                 var sphereCollider = gameObject.AddComponent<SphereCollider>();
-                sphereCollider.radius = 0.5f;
+                sphereCollider.radius = 0.6f;
             }
         }
 

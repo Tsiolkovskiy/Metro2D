@@ -112,14 +112,27 @@ namespace Metro.UI
             
             // Add Image component for visual
             var image = stationObj.AddComponent<Image>();
-            image.color = DataManager.Instance.GetFactionColor(stationData.factionId);
+            
+            // Try to load station icon, fallback to color if no image
+            var stationSprite = Metro.Core.ImageManager.GetStationIcon(stationData.factionId);
+            if (stationSprite != null)
+            {
+                image.sprite = stationSprite;
+                Debug.Log($"🖼️ Applied station image for {stationData.name}");
+            }
+            else
+            {
+                // Fallback to colored square
+                image.color = DataManager.Instance.GetFactionColor(stationData.factionId);
+                Debug.Log($"🎨 Using color fallback for {stationData.name}");
+            }
             
             // Add Button component for interaction
             var button = stationObj.AddComponent<Button>();
             
             // Set size
             var rectTransform = stationObj.GetComponent<RectTransform>();
-            rectTransform.sizeDelta = new Vector2(32, 32);
+            rectTransform.sizeDelta = new Vector2(48, 48); // Slightly larger for images
             
             return stationObj;
         }

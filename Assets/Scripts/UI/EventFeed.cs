@@ -93,7 +93,7 @@ namespace Metro.UI
             
             var text = eventObj.AddComponent<Text>();
             text.text = eventText;
-            text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             text.fontSize = 14;
             text.color = Color.white;
             

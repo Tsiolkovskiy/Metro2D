@@ -105,7 +105,28 @@ namespace Metro.Simple
             PositionStationIcon(stationIcon, stationData);
             stationIcons.Add(stationIcon);
             
+            // Debug markers removed - stations are now working properly
+            
             Debug.Log($"✅ Created station {stationData.name} at position {stationObj.transform.localPosition}");
+        }
+        
+        private void CreateDebugMarker(GameObject stationObj, StationData stationData)
+        {
+            // Create a simple cube as a debug marker
+            var debugMarker = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            debugMarker.name = $"DebugMarker_{stationData.id}";
+            debugMarker.transform.SetParent(stationObj.transform);
+            debugMarker.transform.localPosition = Vector3.zero;
+            debugMarker.transform.localScale = Vector3.one * 0.3f;
+            
+            // Make it bright and visible
+            var renderer = debugMarker.GetComponent<Renderer>();
+            if (renderer != null)
+            {
+                renderer.material.color = Color.yellow;
+            }
+            
+            Debug.Log($"🟡 Added debug marker for {stationData.name}");
         }
 
         private void PositionStationIcon(SimpleStationIcon stationIcon, StationData stationData)
